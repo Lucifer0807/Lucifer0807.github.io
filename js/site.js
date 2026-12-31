@@ -38,15 +38,24 @@ const wave = $('#wave');
 const bars = Array.from({ length: 44 }, () => wave.appendChild(el('i')));
 const stage = $('#stage'), steps = $$('.steps li');
 let step = 0, stageOn = false;
+let met = false;
 new IntersectionObserver(([e]) => { stageOn = e.isIntersecting; }).observe(stage);
+new IntersectionObserver(([e]) => { if (e.isIntersecting && !met) { met = true; if (!still && step === 0) running = scenes[0](); } }, { threshold: .35 }).observe(stage);
 const scenes = [
-  null,
-  () => animate('.odds div', { opacity: [0, 1], x: [-30, 0], delay: stagger(70), duration: 420, ease: 'out(3)' }),
-  () => createTimeline().add('.docs li', { opacity: [0, 1], y: [30, 0], delay: stagger(130), duration: 440, ease: 'out(3)' })
-    .add('.s-find .reply', { opacity: [0, 1], y: [20, 0], duration: 460, ease: 'out(3)' }),
-  () => animate('.s-act > *', { opacity: [0, 1], y: [18, 0], delay: stagger(190), duration: 380, ease: 'out(3)' }),
+  () => animate('.notes p', { opacity: [0, 1], x: () => [(Math.random() - .5) * 420, 0], y: () => [(Math.random() - .5) * 320, 0], rotate: () => [(Math.random() - .5) * 60, (Math.random() - .5) * 3], delay: stagger(110), duration: 900, ease: 'out(4)' }),
+  () => animate('.ideas button', { opacity: [0, 1], y: [30, 0], delay: stagger(70), duration: 420, ease: 'out(3)' }),
+  () => animate('.spec div', { opacity: [0, 1], x: [-50, 0], delay: stagger(200), duration: 520, ease: 'out(3)' }),
   () => animate('.plot i', { scale: [0, 1], delay: stagger(12), duration: 420, ease: 'outBack(2)' }),
+  () => {
+    const n = { v: 0 };
+    return createTimeline({ onUpdate: () => reach(Math.round(n.v)) })
+      .add(n, { v: 5, duration: 400 }).add(n, { v: 25, duration: 700, ease: 'inOut(3)' }, '+=900').add(n, { v: 100, duration: 1300, ease: 'inOut(3)' }, '+=900');
+  },
 ];
+const people = Array.from({ length: 100 }, () => $('#crowd').appendChild(el('i')));
+const order = people.map((_, i) => i).sort((a, b) => a * 37 % 101 - b * 37 % 101);
+function reach(n) { order.forEach((p, i) => people[p].classList.toggle('on', i < n)); $('#reach').textContent = n; }
+reach(100);
 let running;
 function goTo(n) {
   steps.forEach((s, i) => s.classList.toggle('now', i === n));
@@ -69,27 +78,32 @@ function drawBars(t) {
   });
 }
 
-/* ---------- Next-word demo: softmax over made-up scores ---------- */
-const WORDS = [['room', 3.2], ['table', 2.1], ['cab', 1.3], ['ticket', .7], ['camel', -1.2]];
-const rows = WORDS.map(([w]) => {
-  const d = el('div'), i = el('i'), b = el('b'); d.append(el('span', '', w), i, b); $('#odds').append(d);
-  return { d, i, b };
-});
-let chance = [];
-function drawOdds() {
-  const t = +$('#temp').value, e = WORDS.map(([, score]) => Math.exp(score / t)), sum = e.reduce((a, b) => a + b);
-  chance = e.map(v => v / sum);
-  $('#tempOut').textContent = t.toFixed(1);
-  rows.forEach((r, n) => { r.i.style.transform = `scaleX(${Math.max(.004, chance[n])})`; r.b.textContent = `${chance[n] < .01 ? '<1' : Math.round(chance[n] * 100)}%`; });
+/* ---------- Prioritisation demo: name, days, impact out of 10 ---------- */
+const DAYS = 10;
+const IDEAS = [['AI trip planner', 9, 8], ['Fix failed payments', 2, 9], ['Dark mode', 3, 2], ['Book again in one tap', 4, 6], ['Loyalty badges', 5, 4], ['Faster search', 4, 7]];
+const picked = new Set();
+let best = 0;
+for (let m = 0; m < 1 << IDEAS.length; m++) {
+  const set = IDEAS.filter((_, i) => m >> i & 1);
+  if (set.reduce((n, i) => n + i[1], 0) <= DAYS) best = Math.max(best, set.reduce((n, i) => n + i[2], 0));
 }
-$('#temp').addEventListener('input', drawOdds);
-$('#pick').addEventListener('click', () => {
-  let r = Math.random(), n = chance.findIndex(p => (r -= p) < 0); if (n < 0) n = 0;
-  rows.forEach((row, i) => row.d.classList.toggle('hit', i === n));
-  $('#picked').textContent = WORDS[n][0];
-  if (!still) animate('#picked', { y: [-22, 0], opacity: [0, 1], duration: 380, ease: 'outBack(2)' });
+IDEAS.forEach(([name, days, impact], i) => {
+  const b = el('button'), info = el('span'); b.type = 'button';
+  info.append(el('em', '', `${days} days`), el('em', '', `Impact ${impact}`)); info.querySelectorAll('em').forEach(e => { e.style.fontStyle = 'normal'; });
+  b.append(el('b', '', name), info); b.setAttribute('aria-pressed', false);
+  b.addEventListener('click', () => { picked.has(i) ? picked.delete(i) : picked.add(i); b.setAttribute('aria-pressed', picked.has(i)); drawBudget(); });
+  $('#ideas').append(b);
 });
-drawOdds();
+function drawBudget() {
+  const set = [...picked].map(i => IDEAS[i]), days = set.reduce((n, i) => n + i[1], 0), impact = set.reduce((n, i) => n + i[2], 0);
+  $('#tank').style.transform = `scaleX(${Math.min(1, days / DAYS)})`; $('.tank').classList.toggle('over', days > DAYS);
+  const over = days - DAYS;
+  $('#budget').textContent = !days ? 'Pick anything. You can change your mind.'
+    : over > 0 ? `Over by ${over} ${over === 1 ? 'day' : 'days'}. Something has to go.`
+    : impact === best ? `Impact ${impact}, the most these 10 days can buy. I’d pick the same.`
+    : `${days} of ${DAYS} days used, impact ${impact}. There’s a plan that gets to ${best}.`;
+}
+drawBudget();
 
 /* ---------- Threshold demo: made-up calls, real precision and recall ---------- */
 let seed = 11;
@@ -197,13 +211,13 @@ import('./phone.js').then(async ({ createPhone }) => {
 }).catch(() => { /* No WebGL: the still picture stays and the call works as normal. */ });
 
 /* ---------- The call: a fixed script read by the browser's own voice ---------- */
-const HELLO = 'Hello! This is Raghav’s website speaking. I’m a scripted demo, not the Treebo agent, so I only know six answers. Pick a number.';
+const HELLO = 'Hello! You’ve reached Raghav’s website. I’m a recorded script, so pick a question, the way you would in an interview.';
 const MENU = {
-  1: ['What do you do?', 'I work on product at Treebo, a hotel company in Bengaluru. I build AI products for hotel bookings, and I started in analytics.'],
-  2: ['How does an LLM work?', 'It reads your words as tokens, scores every possible next token, and picks one. Then it does that again, until the answer is done. Everything clever on top is about giving it the right context.'],
-  3: ['Do you know any ML?', 'Yes. I interned in data science, where I built models for property prices and shopping behaviour. I also trained a deep learning model that spots disease in chickens. Really.'],
-  4: ['How do you test an AI?', 'Decide which mistakes hurt most, collect examples of them, and run every new version against that set. Scroll down to try the trade-off yourself.'],
-  5: ['Any side projects?', 'Two. A website for my mother’s beauty salon, and a Windows app that explains in plain English why your laptop is slow.'],
+  1: ['What have you shipped?', 'A voice agent that books hotel rooms over the phone, from product spec to live customer calls. A loyalty launch, where I ran the go-to-market. And the analytics our product teams use.'],
+  2: ['How do you decide what to build?', 'I start with what customers say. I studied real sales calls before writing the voice agent’s spec. Then I pick the number that should move, and the mistake we can’t afford.'],
+  3: ['Tell me about a failure', 'A chat bot for bookings. The product was strong, but few people booked. The visitors had low intent and our targeting was weak. A good product can’t make up for the wrong audience.'],
+  4: ['How did you get into product?', 'I joined as an engineering intern, moved into analytics, then covered for a product manager and ran a launch. I’ve been doing product work since.'],
+  5: ['How technical are you?', 'I write SQL and Python, I’ve trained machine learning models, and I build prototypes with AI tools. Enough to test an idea before asking engineers for their time.'],
   6: ['How do I reach you?', 'Email is quickest. The address is at the bottom of this page, next to my LinkedIn and GitHub.'],
 };
 const log = $('#log'), options = $('#options'), synth = window.speechSynthesis;

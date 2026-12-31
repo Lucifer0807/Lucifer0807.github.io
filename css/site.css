@@ -66,43 +66,54 @@ h1{font-weight:800;font-stretch:75%;text-transform:uppercase;font-size:min(13vw,
 
 /* Voice agent story */
 .voice{background:var(--blue);color:var(--white);padding-block:clamp(64px,10vw,130px)}
-.voice h2{font-size:clamp(54px,11vw,168px);line-height:.84;color:var(--yellow)}
+.voice h2{font-size:clamp(54px,12.4vw,188px);line-height:.84;color:var(--yellow)}
 .voice-head{display:grid;gap:28px}
 .voice-head p{font-size:clamp(19px,1.7vw,24px);line-height:1.4;max-width:46ch;margin-left:auto}
 .story{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);margin-top:clamp(20px,4vw,40px)}
 .stage{position:sticky;top:calc(56px + 6vh);height:min(80vh,680px);align-self:start;background:#0d2a78;border-radius:18px;overflow:hidden}
-.wave{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 6%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.wave{position:absolute;inset:0;display:flex;align-items:center;justify-content:space-between;padding:0 6%;transition:opacity .35s}
 .wave i{flex:none;width:1.35%;height:72%;background:var(--yellow);border-radius:99px;transform:scaleY(.04)}
-.stage:not([data-step="0"]) .wave{transform:translateY(-37%) scaleY(.26)}
-.scene{position:absolute;inset:26% 7% 7%;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,32px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
-.stage[data-step="0"] .s-hear,.stage[data-step="1"] .s-predict,.stage[data-step="2"] .s-find,.stage[data-step="3"] .s-act,.stage[data-step="4"] .s-judge{opacity:1;visibility:visible}
-.s-hear{inset:auto 7% 6%}
-.big{font-weight:700;font-size:20px}
+.wave{transform:translateY(-39%) scaleY(.2)}
+.stage:not([data-step="0"]) .wave{opacity:0}
+.scene{position:absolute;inset:6% 7%;display:flex;flex-direction:column;justify-content:center;gap:clamp(18px,3vh,32px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.stage[data-step="0"] .s-listen,.stage[data-step="1"] .s-choose,.stage[data-step="2"] .s-define,.stage[data-step="3"] .s-judge,.stage[data-step="4"] .s-launch{opacity:1;visibility:visible}
+.s-listen{inset:22% 6% 6%}
 .said{font-weight:700;font-stretch:75%;font-size:clamp(26px,3.6vw,52px);line-height:1.05}
-.blank{display:inline-block;min-width:3.2em;border-bottom:.08em solid var(--yellow);color:var(--yellow)}
-.odds{display:grid;gap:8px}
-.odds div{display:grid;grid-template-columns:4.2em minmax(0,1fr) 3em;gap:12px;align-items:center;font-size:18px;font-weight:600;line-height:1.2}
-.odds i{display:block;height:20px;border-radius:5px;background:var(--yellow);transform-origin:0 50%;transition:transform .18s}
-.odds .hit i{background:var(--white)}
-.odds b{text-align:right;font-variant-numeric:tabular-nums}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:start}
+.notes>div{display:grid;gap:10px}
+.notes h4{margin:0;font-weight:800;font-stretch:75%;font-size:clamp(22px,2.2vw,32px);line-height:1;display:flex;justify-content:space-between;border-bottom:3px solid #fff5;padding-bottom:6px}
+.notes h4 b{color:var(--yellow)}
+.notes p{background:var(--white);color:var(--black);border-radius:4px;padding:12px 14px 10px;font-size:clamp(15px,1.3vw,19px);line-height:1.25;font-weight:500}
+.notes>div:first-child p{background:var(--yellow)}
+.ideas{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ideas button{display:grid;gap:4px;text-align:left;background:none;color:var(--white);border:2px solid #fff6;border-radius:12px;padding:12px 16px 9px;line-height:1.15;transition:background .15s,color .15s}
+.ideas b{font-size:clamp(17px,1.5vw,21px);font-weight:700}
+.ideas span{font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.ideas button:hover{border-color:var(--yellow)}
+.ideas button[aria-pressed=true]{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.tank{height:16px;border-radius:99px;background:#fff3;overflow:hidden}
+.tank i{display:block;height:100%;background:var(--yellow);transform:scaleX(0);transform-origin:0 50%;transition:transform .25s}
+.tank.over i{background:#ff5a4f}
+.budget p{font-size:19px;font-weight:600;line-height:1.3;min-height:2.6em;margin-top:10px}
+.spec{display:grid;gap:14px}
+.spec div{border:2px solid #fff6;border-radius:14px;padding:16px 22px 12px}
+.spec dt{font-size:17px;font-weight:600}
+.spec dd{font-weight:800;font-stretch:75%;font-size:clamp(24px,3vw,44px);line-height:1.05}
+.spec .goal{background:var(--yellow);border-color:var(--yellow);color:var(--black)}
+.spec .guard{background:#ff5a4f;border-color:#ff5a4f;color:var(--black)}
+.crowd{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(5px,.8vw,12px);width:min(100%,46vh)}
+.crowd i{aspect-ratio:1;border-radius:50%;background:#ffffff30;transition:background .3s}
+.crowd i.on{background:var(--yellow)}
+.s-launch .said{color:var(--yellow);font-variant-numeric:tabular-nums}
 .play{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center}
 .play label{font-size:18px;font-weight:600}
 .play output{color:var(--yellow);font-variant-numeric:tabular-nums}
 .play input{grid-column:1;width:100%;height:44px;margin:0;accent-color:var(--yellow);cursor:pointer}
-.play button{grid-column:2;grid-row:1/3;background:var(--yellow);color:var(--black);border:0;border-radius:10px;min-height:48px;padding:6px 18px;font-weight:700}
-.play button:hover{background:var(--white)}
 .s-judge .play{grid-template-columns:minmax(0,1fr)}
 .slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .slots div{background:var(--yellow);color:var(--black);border-radius:10px;padding:10px 14px}
 .slots dt{font-size:15px}
 .slots dd{font-weight:800;font-stretch:75%;font-size:clamp(20px,2.4vw,34px);line-height:1.1}
-.docs{display:grid;gap:10px}
-.docs li{display:grid;grid-template-columns:3em minmax(0,1fr);gap:12px;align-items:baseline;border:2px solid #fff4;border-radius:10px;padding:10px 16px 8px;font-size:18px;line-height:1.3}
-.docs b{font-variant-numeric:tabular-nums}
-.docs .best{background:var(--yellow);border-color:var(--yellow);color:var(--black);font-weight:600}
-.who{font-size:17px;font-weight:600;margin-bottom:-12px}
-.s-act pre{margin:0;background:var(--black);border-radius:10px;padding:14px 18px;font:500 clamp(14px,1.35vw,19px)/1.4 ui-monospace,Consolas,Menlo,monospace;color:var(--yellow);white-space:pre-wrap}
-.reply{font-weight:700;font-stretch:75%;font-size:clamp(24px,2.8vw,40px);line-height:1.1;color:var(--yellow)}
 .plot{position:relative;height:min(24vh,190px);border-bottom:2px solid #fff6}
 .plot i{position:absolute;width:13px;height:13px;margin:-6px;border-radius:50%;background:var(--yellow);transition:opacity .15s}
 .plot i.bad{background:#ff5a4f;border-radius:2px;transform:rotate(45deg)}
@@ -230,24 +241,29 @@ h1{font-weight:800;font-stretch:75%;text-transform:uppercase;font-size:min(13vw,
   .voice-head p{margin-left:0}
   .story{gap:0}
   .stage{top:64px;height:46svh;min-height:348px;z-index:1;box-shadow:0 0 0 12px var(--blue)}
-  .scene{inset:15% 5% 4%;gap:12px}
-  .s-hear{inset:auto 6% 4%}
+  .scene{inset:4% 5%;gap:12px}
+  .s-listen{inset:15% 4% 3%}
   .slots div{padding:7px 10px}
-  .reply{font-size:22px}
   .steps li{min-height:62svh;justify-content:flex-start;padding-top:36px}
-  .stage:not([data-step="0"]) .wave{transform:translateY(-42%) scaleY(.13)}
+  .wave{transform:translateY(-42%) scaleY(.12)}
   .said{font-size:24px}
-  .odds{gap:3px}
-  .odds div{font-size:16px}
-  .odds i{height:14px}
-  .play button{padding:4px 12px;font-size:16px;line-height:1.15}
-  .play label{font-size:16px}
-  .docs{gap:6px}
-  .docs li{padding:6px 12px 4px;font-size:16px}
-  .who{font-size:15px;margin-bottom:-8px}
-  .s-act{gap:12px!important}
-  .s-act pre{padding:7px 12px}
-  .plot{height:80px}
+  .play label{font-size:17px}
+  .notes{gap:7px}
+  .notes>div{gap:7px}
+  .notes h4{font-size:19px}
+  .notes p{font-size:14px;padding:8px 8px 6px}
+  .ideas{gap:7px}
+  .ideas button{padding:8px 10px 5px}
+  .ideas b{font-size:16px}
+  .ideas span{font-size:14px}
+  .tank{height:10px}
+  .budget p{font-size:16px;margin-top:6px}
+  .crowd{width:min(66%,30vh)}
+  .spec{gap:8px}
+  .spec div{padding:10px 14px 7px}
+  .spec dt{font-size:15px}
+  .spec dd{font-size:23px}
+  .plot{height:110px}
   .plot i{width:10px;height:10px;margin:-5px}
   .slots{gap:6px}
   .s-judge .slots dt{font-size:13px}
