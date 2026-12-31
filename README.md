@@ -1,14 +1,22 @@
 # Raghav Khandelwal's website
 
-The source of [lucifer0807.github.io](https://lucifer0807.github.io/).
-
-I'm Raghav, Product @ Treebo. I build AI products for hotel bookings, and I started in analytics.
+The source of [lucifer0807.github.io](https://lucifer0807.github.io/): a portfolio built like an old STD/ISD/PCO phone booth, with a phone you can pick up.
 
 ## How it works
 
-It is one static page, `index.html`, with its styles in `css/` and scripts in `js/`. There is no build step. GitHub Pages publishes whatever is on the `main` branch.
+It is a static page with no build step. GitHub Pages publishes whatever is on the `main` branch.
 
-## Contact
+- `index.html`: all the text
+- `css/site.css`: the look
+- `js/site.js`: the call script (`HELLO` and `MENU`), the voice agent story, the receipt and the timer
+- `js/phone.js`: the 3D phone, drawn in code
+- `vendor/`: three.js 0.188.0 and Anime.js 5.1.0, bundled with esbuild to only the parts used
+- `fonts/`: Anek Latin, and Anek Devanagari cut down to the letters in the button. To change the Hindi text, make a new subset.
 
-- Email: raghavkhandelwal39@gmail.com
-- LinkedIn: [raghavkhandelwal0807](https://www.linkedin.com/in/raghavkhandelwal0807/)
+The call is a fixed script read aloud by the browser's own voice. It does not use an AI model, and nothing a visitor does is recorded.
+
+To run it locally: `python3 -m http.server`, then open http://localhost:8000.
+
+## Open source used
+
+[three.js](https://threejs.org) (MIT), [Anime.js](https://animejs.com) (MIT) and [Anek](https://github.com/EkType/Anek) (SIL Open Font License). Their licences are next to the files.
