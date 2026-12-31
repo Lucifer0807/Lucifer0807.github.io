@@ -36,21 +36,16 @@ function drawLetters(t) {
 /* ---------- Voice agent story ---------- */
 const wave = $('#wave');
 const bars = Array.from({ length: 44 }, () => wave.appendChild(el('i')));
-for (const w of 'Hi, I need a room in Jaipur tomorrow, for two people'.split(' '))
-  $('#said').append(el('span', /Jaipur|tomorrow|two/.test(w) ? 'hit' : '', w));
-const dots = Array.from({ length: 60 }, (_, i) => $('#calls').appendChild(el('i', i === 22 || i === 43 ? 'bad' : '')));
-
 const stage = $('#stage'), steps = $$('.steps li');
 let step = 0, stageOn = false;
 new IntersectionObserver(([e]) => { stageOn = e.isIntersecting; }).observe(stage);
 const scenes = [
   null,
-  () => createTimeline().add('#said span', { opacity: [0, 1], y: [18, 0], delay: stagger(55), duration: 380, ease: 'out(3)' })
-    .add('.slots div', { opacity: [0, 1], y: [34, 0], scale: [.9, 1], delay: stagger(110), duration: 520, ease: 'outBack(1.6)' }, '-=250'),
-  () => createTimeline().add('.checks li', { opacity: [0, 1], x: [-26, 0], delay: stagger(170), duration: 420, ease: 'out(3)' })
-    .add('.reply', { opacity: [0, 1], y: [20, 0], duration: 460, ease: 'out(3)' }),
-  () => createTimeline().add(dots, { scale: [0, 1], delay: stagger(16, { grid: [12, 5], from: 'center' }), duration: 420, ease: 'outBack(2)' })
-    .add('.flags span', { opacity: [0, 1], y: [16, 0], delay: stagger(140), duration: 380, ease: 'out(3)' }),
+  () => animate('.odds div', { opacity: [0, 1], x: [-30, 0], delay: stagger(70), duration: 420, ease: 'out(3)' }),
+  () => createTimeline().add('.docs li', { opacity: [0, 1], y: [30, 0], delay: stagger(130), duration: 440, ease: 'out(3)' })
+    .add('.s-find .reply', { opacity: [0, 1], y: [20, 0], duration: 460, ease: 'out(3)' }),
+  () => animate('.s-act > *', { opacity: [0, 1], y: [18, 0], delay: stagger(190), duration: 380, ease: 'out(3)' }),
+  () => animate('.plot i', { scale: [0, 1], delay: stagger(12), duration: 420, ease: 'outBack(2)' }),
 ];
 let running;
 function goTo(n) {
@@ -73,6 +68,87 @@ function drawBars(t) {
     b.style.transform = `scaleY(${(.05 + v * mid * .95).toFixed(3)})`;
   });
 }
+
+/* ---------- Next-word demo: softmax over made-up scores ---------- */
+const WORDS = [['room', 3.2], ['table', 2.1], ['cab', 1.3], ['ticket', .7], ['camel', -1.2]];
+const rows = WORDS.map(([w]) => {
+  const d = el('div'), i = el('i'), b = el('b'); d.append(el('span', '', w), i, b); $('#odds').append(d);
+  return { d, i, b };
+});
+let chance = [];
+function drawOdds() {
+  const t = +$('#temp').value, e = WORDS.map(([, score]) => Math.exp(score / t)), sum = e.reduce((a, b) => a + b);
+  chance = e.map(v => v / sum);
+  $('#tempOut').textContent = t.toFixed(1);
+  rows.forEach((r, n) => { r.i.style.transform = `scaleX(${Math.max(.004, chance[n])})`; r.b.textContent = `${chance[n] < .01 ? '<1' : Math.round(chance[n] * 100)}%`; });
+}
+$('#temp').addEventListener('input', drawOdds);
+$('#pick').addEventListener('click', () => {
+  let r = Math.random(), n = chance.findIndex(p => (r -= p) < 0); if (n < 0) n = 0;
+  rows.forEach((row, i) => row.d.classList.toggle('hit', i === n));
+  $('#picked').textContent = WORDS[n][0];
+  if (!still) animate('#picked', { y: [-22, 0], opacity: [0, 1], duration: 380, ease: 'outBack(2)' });
+});
+drawOdds();
+
+/* ---------- Threshold demo: made-up calls, real precision and recall ---------- */
+let seed = 11;
+const rand = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+const calls = Array.from({ length: 60 }, (_, i) => {
+  const good = i % 3 !== 0, mid = good ? .68 : .34;
+  const sure = Math.min(.985, Math.max(.02, mid + (rand() + rand() + rand() - 1.5) * .36));
+  const dot = el('i', good ? '' : 'bad'); dot.style.left = `${sure * 100}%`; dot.style.top = `${18 + rand() * 74}%`;
+  $('#plot').append(dot);
+  return { good, sure, dot };
+});
+function drawBar() {
+  const cut = $('#bar').value / 100, line = $('#plot .line');
+  line.style.left = `${cut * 100}%`; line.classList.toggle('flip', cut > .8);
+  let tp = 0, fp = 0, fn = 0;
+  for (const c of calls) {
+    const booked = c.sure >= cut; c.dot.classList.toggle('off', !booked);
+    if (booked) c.good ? tp++ : fp++; else if (c.good) fn++;
+  }
+  $('#barOut').textContent = `${$('#bar').value}%`;
+  $('#fp').textContent = fp; $('#fn').textContent = fn;
+  $('#pr').textContent = `${tp + fp ? Math.round(tp / (tp + fp) * 100) + '%' : 'n/a'} / ${Math.round(tp / (tp + fn) * 100)}%`;
+}
+$('#bar').addEventListener('input', drawBar); drawBar();
+
+/* ---------- Analytics case: every split adds up to the same 1,000 and 820 bookings ---------- */
+const CASE = {
+  all: { rows: [['All bookings', 1000, 820]], say: 'One number going down can’t tell you why. Split it and see who changed.' },
+  city: { rows: [['Bengaluru', 400, 328], ['Delhi', 350, 286], ['Jaipur', 250, 206]], say: 'Every city fell by about the same amount, so the city isn’t the reason. Try another split.' },
+  guest: { rows: [['New guests', 600, 491], ['Returning guests', 400, 329]], say: 'New and returning guests fell together. Not this one either.' },
+  device: { rows: [['Android app', 500, 320, true], ['Website', 300, 301], ['iPhone app', 200, 199]], say: 'There it is. Android fell by over a third and nothing else moved.', dig: ['Open the Android funnel', 'funnel'] },
+  funnel: {
+    percent: true,
+    rows: [['Search to hotel page', 4000 / 10000, 4010 / 10050], ['Hotel page to payment', 800 / 4000, 805 / 4010], ['Payment to booked', 500 / 800, 320 / 805, true]],
+    say: 'Solved. Just as many people reach payment, but far fewer finish. That is a broken step, not weak demand. Next I’d check the latest Android release and work out the bookings lost.',
+    dig: ['Start again', 'all'],
+  },
+};
+function openCase(view) {
+  const { rows: data, say: text, dig, percent } = CASE[view], top = percent ? 1 : Math.max(...data.flatMap(r => [r[1], r[2]]));
+  const show = v => percent ? `${Math.round(v * 100)}%` : v.toLocaleString('en-IN');
+  $('#rows').replaceChildren(...data.map(([name, was, is, culprit]) => {
+    const row = el('div', culprit ? 'row culprit' : 'row'), pair = el('div', 'pair');
+    for (const [cls, v, week] of [['old', was, 'Last week'], ['new', is, 'This week']]) {
+      const line = el('span', cls), track = el('span'), bar = el('i'); track.style.display = 'block';
+      bar.style.width = `${v / top * 100}%`; track.append(bar); line.append(track, show(v)); line.title = `${name}, ${week.toLowerCase()}: ${show(v)}`; pair.append(line);
+    }
+    const change = percent ? Math.round(is * 100) - Math.round(was * 100) : Math.round((is / was - 1) * 100);
+    const diff = el('span', 'diff', change === 0 ? (percent ? '0 pts' : '0%') : `${change > 0 ? '+' : '−'}${Math.abs(change)}${percent ? ' pts' : '%'}`);
+    row.append(el('span', 'name', name), pair, diff); return row;
+  }));
+  $('#caseTitle').textContent = view === 'funnel' ? 'Android app: where do people stop?' : 'Bookings fell 18% this week. Find out why.';
+  $('#verdict').textContent = text;
+  $$('.split button').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === view || (view === 'funnel' && b.dataset.view === 'device')));
+  const b = $('#dig'); b.hidden = !dig; if (dig) { b.textContent = dig[0]; b.dataset.view = dig[1]; }
+  if (!still) animate('.row i', { scaleX: [0, 1], delay: stagger(45), duration: 520, ease: 'out(3)' });
+}
+$$('.split button, #dig').forEach(b => b.addEventListener('click', () => openCase(b.dataset.view)));
+openCase('all');
 
 /* ---------- Receipt prints as you reach it ---------- */
 const receipt = $('#receipt');
@@ -121,12 +197,14 @@ import('./phone.js').then(async ({ createPhone }) => {
 }).catch(() => { /* No WebGL: the still picture stays and the call works as normal. */ });
 
 /* ---------- The call: a fixed script read by the browser's own voice ---------- */
-const HELLO = 'Hello! This is Raghav’s website speaking. I’m a scripted demo, not the Treebo agent, so I only know four answers. Pick a number.';
+const HELLO = 'Hello! This is Raghav’s website speaking. I’m a scripted demo, not the Treebo agent, so I only know six answers. Pick a number.';
 const MENU = {
   1: ['What do you do?', 'I work on product at Treebo, a hotel company in Bengaluru. I build AI products for hotel bookings, and I started in analytics.'],
-  2: ['How do you build a voice agent?', 'Listen first. I studied real sales calls, then wrote the product spec, worked on the prompts and tools, and built test calls to catch wrong bookings. Scroll down to follow one call.'],
-  3: ['What do you make for fun?', 'A website for my mother’s beauty salon, and a Windows app that explains in plain English why your laptop is slow.'],
-  4: ['How do I reach you?', 'Email is quickest. The address is at the bottom of this page, next to my LinkedIn and GitHub.'],
+  2: ['How does an LLM work?', 'It reads your words as tokens, scores every possible next token, and picks one. Then it does that again, until the answer is done. Everything clever on top is about giving it the right context.'],
+  3: ['Do you know any ML?', 'Yes. I interned in data science, where I built models for property prices and shopping behaviour. I also trained a deep learning model that spots disease in chickens. Really.'],
+  4: ['How do you test an AI?', 'Decide which mistakes hurt most, collect examples of them, and run every new version against that set. Scroll down to try the trade-off yourself.'],
+  5: ['Any side projects?', 'Two. A website for my mother’s beauty salon, and a Windows app that explains in plain English why your laptop is slow.'],
+  6: ['How do I reach you?', 'Email is quickest. The address is at the bottom of this page, next to my LinkedIn and GitHub.'],
 };
 const log = $('#log'), options = $('#options'), synth = window.speechSynthesis;
 let sound = true, turn = 0, audio;
@@ -208,7 +286,7 @@ $('#sound').addEventListener('click', e => {
   e.currentTarget.textContent = sound ? 'Sound on' : 'Sound off'; e.currentTarget.setAttribute('aria-pressed', sound);
 });
 addEventListener('keydown', e => {
-  if (inCall && heroOn && !e.metaKey && !e.ctrlKey && !e.altKey && /^[0-4]$/.test(e.key)) choose(e.key);
+  if (inCall && heroOn && e.target.type !== 'range' && !e.metaKey && !e.ctrlKey && !e.altKey && /^[0-6]$/.test(e.key)) choose(e.key);
 });
 addEventListener('pagehide', () => synth?.cancel());
 

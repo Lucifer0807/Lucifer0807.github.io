@@ -8,7 +8,7 @@ It is a static page with no build step. GitHub Pages publishes whatever is on th
 
 - `index.html`: all the text
 - `css/site.css`: the look
-- `js/site.js`: the call script (`HELLO` and `MENU`), the voice agent story, the receipt and the timer
+- `js/site.js`: the call script (`HELLO` and `MENU`), the AI demos, the analytics case (`CASE`), the receipt and the timer
 - `js/phone.js`: the 3D phone, drawn in code
 - `vendor/`: three.js 0.188.0 and Anime.js 5.1.0, bundled with esbuild to only the parts used
 - `fonts/`: Anek Latin, and Anek Devanagari cut down to the letters in the button. To change the Hindi text, make a new subset.

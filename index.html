@@ -23,7 +23,8 @@
 <header class="bar">
   <a class="mark" href="#top" aria-label="Raghav Khandelwal, back to top">Raghav</a>
   <nav aria-label="Main">
-    <a href="#voice">Voice agent</a>
+    <a href="#skills">AI skills</a>
+    <a href="#analytics">Analytics</a>
     <a href="#experience">Experience</a>
     <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
@@ -64,58 +65,125 @@
   </div>
 </section>
 
-<section class="voice" id="voice">
+<section class="voice" id="skills">
   <div class="wrap voice-head">
-    <h2>Giving Treebo a&nbsp;voice</h2>
-    <p>At Treebo I work on a voice agent that answers the phone and books hotel rooms. I have been on it from the product spec through to real customer calls. Here is one call, and the part I worked on at each step.</p>
+    <h2>How a machine answers the&nbsp;phone</h2>
+    <p>A good voice agent rests on five ideas from machine learning and language models. Here is how each one works, and where I have used it. Two of them are yours to play with.</p>
   </div>
 
   <div class="wrap story">
-    <div class="stage" id="stage" data-step="0" aria-hidden="true">
-      <div class="wave" id="wave"></div>
-      <div class="scene s-hear"><p class="big">Someone is calling</p></div>
-      <div class="scene s-understand">
-        <p class="said" id="said"></p>
+    <div class="stage" id="stage" data-step="0">
+      <div class="wave" id="wave" aria-hidden="true"></div>
+      <div class="scene s-hear" aria-hidden="true"><p class="big">Sound in, text out</p></div>
+
+      <div class="scene s-predict">
+        <p class="said">Hi, I’d like to book a <span id="picked" class="blank" aria-live="polite">&nbsp;</span></p>
+        <div class="odds" id="odds"></div>
+        <div class="play">
+          <label for="temp">Temperature <output id="tempOut" for="temp">1.0</output></label>
+          <input type="range" id="temp" min="0.2" max="3" step="0.1" value="1">
+          <button type="button" id="pick">Pick the next word</button>
+        </div>
+      </div>
+
+      <div class="scene s-find" aria-hidden="true">
+        <p class="said">“What time can I check in?”</p>
+        <ul class="docs">
+          <li class="best"><b>0.91</b><span>Rooms are ready from 12 noon.</span></li>
+          <li><b>0.44</b><span>Breakfast is served until 10 am.</span></li>
+          <li><b>0.17</b><span>Pets are welcome in the garden.</span></li>
+        </ul>
+        <p class="reply">“Any time from noon.”</p>
+      </div>
+
+      <div class="scene s-act" aria-hidden="true">
+        <p class="who">The model writes a request</p>
+        <pre>find_rooms(city="Jaipur", guests=2)</pre>
+        <p class="who">Ordinary code runs it</p>
+        <pre>{ "rooms_free": 3 }</pre>
+        <p class="who">The model reads the result</p>
+        <p class="reply">“Yes, we have rooms in Jaipur.”</p>
+      </div>
+
+      <div class="scene s-judge">
+        <div class="plot" id="plot" aria-hidden="true"><div class="line"><span>Book it</span></div></div>
+        <div class="play">
+          <label for="bar">How sure must the agent be? <output id="barOut" for="bar">50%</output></label>
+          <input type="range" id="bar" min="5" max="95" step="1" value="50">
+        </div>
         <dl class="slots">
-          <div><dt>City</dt><dd>Jaipur</dd></div>
-          <div><dt>Check-in</dt><dd>Tomorrow</dd></div>
-          <div><dt>Guests</dt><dd>2</dd></div>
+          <div class="wrong"><dt>Wrong bookings made</dt><dd id="fp">0</dd></div>
+          <div><dt>Good calls passed to a person</dt><dd id="fn">0</dd></div>
+          <div><dt>Precision / recall</dt><dd id="pr">0</dd></div>
         </dl>
-      </div>
-      <div class="scene s-check">
-        <ul class="checks"><li>Room free for those dates</li><li>Price comes from the system</li><li>Guest confirms before booking</li></ul>
-        <p class="reply">“I have a double room in Jaipur for tomorrow. Shall I book it?”</p>
-      </div>
-      <div class="scene s-test">
-        <div class="calls" id="calls"></div>
-        <p class="flags"><span>Wrong date</span><span>Wrong price</span></p>
       </div>
     </div>
 
     <ol class="steps">
       <li data-step="0">
         <h3>Hear</h3>
-        <p>People don’t talk in form fields. I studied real sales calls before writing the product spec, so the agent was designed around how guests actually ask for a room.</p>
+        <p>Speech recognition turns sound into text, and it has to be quick. On a phone call, even a short silence feels like the line has dropped.</p>
+        <p class="used"><b>Where I’ve used it</b> A voice agent for hotel bookings, and an audio link I prototyped, pairing with Claude on the code.</p>
       </li>
       <li data-step="1">
-        <h3>Understand</h3>
-        <p>One loose sentence has to become a city, a date and a number of guests. I worked on the prompts and the tools that make that happen while the guest is still on the line.</p>
+        <h3>Predict</h3>
+        <p>A language model writes by scoring every possible next token, which is roughly a word, and picking one. Temperature decides how adventurous the pick is. Turn it up and watch the odds flatten.</p>
+        <p class="used"><b>Where I’ve used it</b> Writing and testing prompts for AI agents at work.</p>
       </li>
       <li data-step="2">
-        <h3>Check</h3>
-        <p>We moved the booking rules out of the prompt and into a separate booking engine. The model does the talking, and ordinary code decides what can be booked.</p>
+        <h3>Look it up</h3>
+        <p>A model knows its training data and whatever is in front of it. Retrieval finds the passages closest in meaning to the question and adds them to the prompt, so the answer has something to stand on.</p>
+        <p class="used"><b>Where I’ve used it</b> A college enquiry chatbot, then a bot that answers internal questions at work.</p>
       </li>
       <li data-step="3">
-        <h3>Try to break it</h3>
-        <p>A wrong booking is worse than no booking. I built a set of test calls to catch the two mistakes that matter most: booking the wrong thing and saying the wrong thing.</p>
+        <h3>Act</h3>
+        <p>A model can only write. With tools, it writes a request, ordinary code runs it, and the result goes back to the model. Rules that must never break belong in the code.</p>
+        <p class="used"><b>Where I’ve used it</b> Tool design for a voice agent, and automations in n8n.</p>
+      </li>
+      <li data-step="4">
+        <h3>Judge</h3>
+        <p>No model is right every time, so the question is which mistake costs more. Set the bar high and fewer wrong bookings get through, but more good calls wait for a person. Move it and choose.</p>
+        <p class="used"><b>Where I’ve used it</b> Test sets for a voice agent, and classification models before that.</p>
       </li>
     </ol>
   </div>
 
-  <div class="wrap diy">
-    <h3>Some of it I built with my own hands</h3>
-    <p>I made the first demo flow myself. When I needed to see whether the phone line and the speech model could talk to each other, I prototyped that audio link too, pairing with Claude on the code.</p>
-    <p class="small">The call above is a made-up example. The real product belongs to Treebo, so there are no numbers here.</p>
+  <div class="wrap kit">
+    <div><h3>Product</h3><p>Product specs, prioritisation, go-to-market, funnel analysis, working with stakeholders</p></div>
+    <div><h3>AI and ML</h3><p>LLM evals, prompt design, RAG, tool design, voice agents, classification, deep learning</p></div>
+    <div><h3>Data and tools</h3><p>SQL, Python, Mixpanel, Metabase, Segment, Clarity, n8n, Claude</p></div>
+    <p class="small">The calls, scores and hotel facts in these demos are made up. The maths behind the two sliders is real.</p>
+  </div>
+</section>
+
+<section class="numbers" id="analytics">
+  <div class="wrap">
+    <div class="num-head">
+      <h2>Before the AI, the numbers</h2>
+      <p>I was a product analyst first, and it still shapes how I build. An analyst’s job is mostly detective work, so here is a small made-up case to solve.</p>
+    </div>
+
+    <div class="case">
+      <div class="case-top">
+        <h3 id="caseTitle">Bookings fell 18% this week. Find out why.</h3>
+        <div class="split" role="group" aria-label="Split bookings by">
+          <button type="button" data-view="city">By city</button>
+          <button type="button" data-view="guest">By guest</button>
+          <button type="button" data-view="device">By device</button>
+        </div>
+      </div>
+      <p class="key"><span class="was">Last week</span><span class="is">This week</span></p>
+      <div class="rows" id="rows"></div>
+      <div class="verdict"><p id="verdict" aria-live="polite"></p><button type="button" id="dig" hidden></button></div>
+    </div>
+
+    <h3 class="real">What I did for real</h3>
+    <ol class="did">
+      <li><h4>Track</h4><p>Set up product analytics from scratch, deciding which events to record and wiring them up with Segment, Mixpanel and Clarity.</p></li>
+      <li><h4>Show</h4><p>Built the Metabase dashboards that product teams use, from the booking website and app to hotel operations.</p></li>
+      <li><h4>Dig</h4><p>Designed the tracking for web check-in, then used it to suggest changes that helped more guests check in online.</p></li>
+      <li><h4>Tell</h4><p>Present the product numbers to the product and tech teams every month, and automated the daily summaries and alerts.</p></li>
+    </ol>
   </div>
 </section>
 
@@ -125,7 +193,7 @@
       <h2>The person behind the counter</h2>
       <p>I started on the technical side, moved into analytics, and now build AI products. Having done the analytics first, I like to know what a product should change before I build it.</p>
       <figure>
-        <img src="img/raghav.webp" width="1100" height="874" alt="Raghav Khandelwal, wearing clear-framed glasses and a white shirt" loading="lazy">
+        <img src="img/raghav.webp" width="848" height="900" alt="Raghav Khandelwal, smiling, in yellow glasses and a navy blue shirt" loading="lazy">
         <figcaption><b>STD</b><b>ISD</b><b>PCO</b></figcaption>
       </figure>
       <p class="small">Before mobiles, a yellow booth like this was where much of India made its phone calls.</p>
@@ -157,10 +225,6 @@
         <section>
           <p class="when">2021 to 2025</p>
           <h3>B.Tech, Electronics and Communication, LNMIIT</h3>
-        </section>
-        <section class="tools">
-          <p class="when">Tools</p>
-          <p>SQL, Python, Mixpanel, Metabase, Segment, Clarity, n8n, Claude</p>
         </section>
         <footer><a href="mailto:raghavkhandelwal39@gmail.com?subject=Resume%20request">Ask for my full resume</a></footer>
       </article>
