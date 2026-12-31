@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
-    <title>Raghav Khandelwal Portfolio</title>
+    <title>Raghav Khandelwal | Product @ Treebo</title>
+    <meta name="description" content="Raghav Khandelwal, Product @ Treebo. I build AI products for hotel bookings, and I started in analytics.">
+    <meta property="og:title" content="Raghav Khandelwal | Product @ Treebo">
+    <meta property="og:description" content="I build AI products for hotel bookings, and I started in analytics.">
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 
@@ -44,56 +47,40 @@
 }
 
 
-.skill-mf .progress {
-  /* background-color: #cde1f8; */
-  margin: .5rem 0 1.2rem 0;
-  border-radius: 0;
-  height: .7rem;
+.skill-mf h3 {
+  font-size: 16px;
+  margin: 1.25rem 0 .25rem;
 }
 
-.skill-mf .progress .progress-bar {
-  height: .7rem;
-  background-color: #ffbd39;
+.skill-mf p {
+  margin-bottom: 0;
 }
 
 
-/* Animation styles */
-#typing-animation {
-  position: relative;
-  font-size: 30px;
-  font-weight: bold;
-  color: rgb(255, 255, 255);
-  overflow: hidden;
-  white-space: nowrap;
-  animation: typing 3s steps(20, end) infinite;
+/* small layout fixes */
+.hero .slider-text .text > p {
+  color: rgba(255, 255, 255, .8) !important;
 }
 
-#typing-animation:before {
-  content: "";
-  /* position: absolute; */
-  top: 0;
-  left: 0;
-  width: 0;
-  height: 100%;
-  background-color: #ccc;
-  animation: typing-cursor 0.5s ease-in-out infinite;
+#about-section .container > .row > .row,
+.ftco-hireme > .row {
+  margin-left: 0;
+  margin-right: 0;
 }
 
-@keyframes typing {
-  from {
-    width: 0;
+@media (max-width: 767.98px) {
+  .about-mf .about-img img,
+  .about-img img {
+    max-width: 160px;
   }
-  to {
-    width: 100%;
-  }
-}
 
-@keyframes typing-cursor {
-  from {
-    width: 5px;
+  /* keep the headline below the face in the photo */
+  .hero .slider-text .one-forth .text {
+    padding-top: 240px;
   }
-  to {
-    width: 0;
+
+  .hero .slider-text .one-third {
+    filter: brightness(.6);
   }
 }
 
@@ -128,7 +115,7 @@
 	        <ul class="navbar-nav nav ml-auto">
 	          <li class="nav-item"><a href="#home-section" class="nav-link"><span>Home</span></a></li>
 	          <li class="nav-item"><a href="#about-section" class="nav-link"><span>About</span></a></li>
-	          <li class="nav-item"><a href="#resume-section" class="nav-link"><span>Resume</span></a></li>
+	          <li class="nav-item"><a href="#resume-section" class="nav-link"><span>Experience</span></a></li>
 	          <li class="nav-item"><a href="#project-section" class="nav-link"><span>Projects</span></a></li>
 	          <li class="nav-item"><a href="#contact-section" class="nav-link"><span>Contact</span></a></li>
 	        </ul>
@@ -149,49 +136,10 @@
 		          		<span class="subheading">Hello!</span>
 			            <h1 class="mb-4 mt-3">I'm <span>Raghav Khandelwal</span></h1>
 
-						<!-- Element to contain animated typing -->
-						<span id="typing-animation"></span>
-
-						<script>
-
-						// Initialize the typing animation
-						const typingAnimationElement = document.getElementById('typing-animation');
-
-						// Create an array of typing text
-						const typingTexts = [
-						'Data Scientist  ',
-            'Software Developer  ',
-						'Data Analyst  '
-						];
-
-						// Create a function to display the typing animation for a given text
-						function playTypingAnimation(text) {
-						// Loop through each character and add it to the element
-						for (let i = 0; i < text.length; i++) {
-							setTimeout(() => {
-							typingAnimationElement.textContent += text[i];
-							}, i * 200); // Increase the delay to slow down the typing animation
-						}
-
-						// Once the animation is complete, reset the text and start over
-						setTimeout(() => {
-							typingAnimationElement.textContent = '';
-							playTypingAnimation(typingTexts[(typingTexts.indexOf(text) + 1) % typingTexts.length]);
-						}, text.length * 200);
-						}
-
-						// Start the typing animation loop
-						playTypingAnimation(typingTexts[0]);
-
-						</script>
-
-						<br>
-						<br>
-			            <h2>Aspiring Data Scientist</h2>
-						<!-- <h2 class="d-flex" style="margin-bottom: 0">With over 5 years of experience</h2> -->
-						<!-- <br> -->
-			            <p><a href="https://www.linkedin.com/in/raghav-khandelwal-a42545228/" class="btn btn-primary py-3 px-4">LinkedIn</a>
-							<a href="https://github.com/Lucifer0807" class="btn btn-white btn-outline-white py-3 px-4">My works</a></p>
+						<h2>Product @ Treebo</h2>
+			            <p>I build AI products for hotel bookings, and I started in analytics.</p>
+			            <p><a href="https://www.linkedin.com/in/raghavkhandelwal0807/" class="btn btn-primary py-3 px-4">LinkedIn</a>
+							<a href="https://github.com/Lucifer0807" class="btn btn-white btn-outline-white py-3 px-4">GitHub</a></p>
 		            </div>
 		          </div>
 	        	</div>
@@ -213,51 +161,26 @@
 								<div class="row">
 									<div class="col-sm-6 col-md-5">
 									  <div class="about-img">
-										<img src="images/about-me.png" class="img-fluid rounded b-shadow-a" alt="">
+										<img src="images/about-me.png" class="img-fluid rounded b-shadow-a" alt="Raghav Khandelwal">
 									  </div>
 									</div>
 									<!-- Details next to profile image -->
 									<div class="col-sm-6 col-md-7">
 									  <div class="about-info">
 										<p><span class="title-s">Name: </span> <span>Raghav Khandelwal</span></p>
-										<p><span class="title-s">Job Role: </span> <span>Aspiring Data Scientist</span></p>
-										<p><span class="title-s">Experience: </span> <span>Fresher</span></p>
-										<p><span class="title-s">Address: </span> <span>Nagda ,Madhya Pradesh</span></p>
+										<p><span class="title-s">Role: </span> <span>Product @ Treebo</span></p>
+										<p><span class="title-s">Location: </span> <span>Bengaluru, India</span></p>
 									  </div>
 									</div>
 								  </div>
 
 								<div class="skill-mf">
-									<p class="title-s">Skills</p>
-									<span>PYTHON</span> <span class="pull-right">85%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 85%;" aria-valuenow="85" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-
-									<span>MACHINE LEARNING</span> <span class="pull-right">90%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 90%" aria-valuenow="90" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-
-									<span>SQL</span> <span class="pull-right">95%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 95%" aria-valuenow="95" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-
-                  <span>DEEP LEARNING</span> <span class="pull-right">85%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 85%" aria-valuenow="85" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
-
-									<span>DATA VISUALISATION</span></span> <span class="pull-right">80%</span>
-									<div class="progress">
-										<div class="progress-bar" role="progressbar" style="width: 80%" aria-valuenow="80" aria-valuemin="0"
-											aria-valuemax="100"></div>
-									</div>
+									<h3>Product</h3>
+									<p>PRDs, go-to-market, prioritisation, funnel analysis</p>
+									<h3>AI</h3>
+									<p>LLM evals, prompt design, voice agents, RAG</p>
+									<h3>Tools</h3>
+									<p>SQL, Python, Mixpanel, Metabase, Clarity, Segment, n8n, Claude</p>
 								</div>
 							</div>
 						</div>
@@ -270,15 +193,12 @@
 								<h1 class="big">About</h1>
 								<h2 class="mb-4">About Me</h2>
 
-								<p>As a motivated fresher with a strong foundation in data science and analytics,
-                   I am currently pursuing a bachelor's degree in engineering. I am proficient in data science, statistical techniques, deep learning and machine learning. Eager to apply my skills, learn, and contribute to impactful projects.</p>
+								<p>I work on product at Treebo, a hotel company in Bengaluru. I started on the technical side, moved into analytics, and now build AI products that help guests book a stay.</p>
+								<p>Having done the analytics first, I like to know what a product should change before I build it, and to check whether it did. When a quick prototype will settle a question, I build one.</p>
 								<ul class="about-info mt-4 px-md-0 px-2">
-									<li class="d-flex"><span>Profile:</span> <span>Data Science &amp; Analytics</span></li>
-									<li class="d-flex"><span>Education:</span> <span>Bachelor of Technology(ongoing)</span></li>
-									<li class="d-flex"><span>Language:</span> <span>English, Hindi</span></li>
-									<li class="d-flex"><span>Programming Languages:</span> <span>Python ,C++</span></li>
-									<li class="d-flex"><span>Data Analysis</span> <span>SQL, NumPy, Pandas, Matplotlib, Statistical Analysis</span></li>
-                  <li class="d-flex"><span>Other Skills:</span><span>GenAI, LLM, DSA, OOPS, OS</span></li>
+									<li class="d-flex"><span>Focus:</span> <span>AI products, product analytics</span></li>
+									<li class="d-flex"><span>Education:</span> <span>B.Tech, Electronics and Communication</span></li>
+									<li class="d-flex"><span>Languages:</span> <span>English, Hindi</span></li>
 								</ul>
 							</div>
 						</div>
@@ -290,7 +210,7 @@
 									<!-- <span class="number" data-number="30">0</span> <span>+</span>
 									<span>&nbsp; Projects completed</span> -->
 								</p>
-								<p><a href="https://www.linkedin.com/in/raghav-khandelwal-a42545228/" class="btn btn-primary py-3 px-3">LinkedIn</a></p>
+								<p><a href="https://www.linkedin.com/in/raghavkhandelwal0807/" class="btn btn-primary py-3 px-3">LinkedIn</a></p>
 							</div>
 						</div>
 					</div>
@@ -306,53 +226,45 @@
     	<div class="container">
     		<div class="row justify-content-center pb-5">
           <div class="col-md-10 heading-section text-center ftco-animate">
-          	<h1 class="big big-2">Resume</h1>
-            <h2 class="mb-4">Resume</h2>
-            <p>Aspiring Data Scientist with a solid background in data analysis, machine learning, and statistical modeling. Eager to apply hands-on skills and knowledge from various projects to drive data-driven solutions and business insights.</p>
+          	<h1 class="big big-2">Experience</h1>
+            <h2 class="mb-4">Experience</h2>
           </div>
         </div>
 
 		<div class="row">
-			<h1 class="big-4">Internship</h1>
-			<div class="underline"></div>
-		</div>
-		<br>
-
-		<div class="row">
 				<div class="col-md-6">
 					<div class="resume-wrap ftco-animate">
-						<span class="date">May 2024-July 2024</span>
-						<h2>Data Science Intern</h2>
-						<span class="position">Celebal Technologies</span>
-						<p class="mt-4">Celebal Technologies is a premier software services company specializing in digital transformation and enterprise reinvention, delivering end-to-end results to clients across diverse sectors.
-							<ul>
-								<li>Developed a real estate price prediction model with 90% accuracy, enhancing property valuation strategies and
-supporting investment decisions.</li>
-								<li>Created a customer shopping behavior prediction model with 85% accuracy, aiding targeted marketing and optimizing
-                sales strategies.</li>
-								<li>Conducted comprehensive data analysis and visualization, providing actionable insights that informed key business
-                strategies.</li>
-							</ul>
-						</p>
+						<span class="date">July 2025 to present</span>
+						<h2>Product</h2>
+						<span class="position">Treebo</span>
+						<ul class="mt-4">
+							<li>Work on AI products for hotel bookings, including a voice agent that answers booking calls.</li>
+							<li>Ran the go-to-market for a loyalty programme while covering for the product manager.</li>
+							<li>Set up product analytics from scratch, from event tracking to the dashboards product teams use.</li>
+						</ul>
 					</div>
-
 				</div>
 
-				<!-- <div class="col-md-6">
+				<div class="col-md-6">
 					<div class="resume-wrap ftco-animate">
-						<span class="date">2018-2021</span>
-						<h2>Senior Data Analyst</h2>
-						<span class="position">iQuanti</span>
-						<p class="mt-4">iQuanti is a data-driven digital marketing analytics and solutions company, helps top 100 global brands.
-							<ul>
-								<li>Performed in-depth market research and analysis to create online pages. Resulted in ~100% website growth and 30% increase in conversion rate YoY.</li>
-								<li>Delivered multiple training and mentorship sessions on analytical tools like SQL, MS Excel, Power BI, Tableau and Python.</li>
-								<li>Performed migration and enhancements for merchandising dashboard, involved data integration and its feature improvement.</li>
-							</ul>
-						</p>
+						<span class="date">January to June 2025</span>
+						<h2>Site Reliability Engineering Intern</h2>
+						<span class="position">Superhero Tech (Treebo group)</span>
+						<ul class="mt-4">
+							<li>Handled technical support across teams.</li>
+							<li>Helped build an AI bot that answers internal support questions.</li>
+						</ul>
 					</div>
 
-				</div> -->
+					<div class="resume-wrap ftco-animate">
+						<span class="date">May to July 2024</span>
+						<h2>Data Science Intern</h2>
+						<span class="position">Celebal Technologies</span>
+						<ul class="mt-4">
+							<li>Built machine learning models for property prices and shopping behaviour.</li>
+						</ul>
+					</div>
+				</div>
 			</div>
 
 		<br>
@@ -368,25 +280,16 @@ supporting investment decisions.</li>
     			<div class="col-md-6">
     				<div class="resume-wrap ftco-animate">
     					<span class="date">2021-2025</span>
-    					<h2>Bachelor of Technology</h2>
+    					<h2>B.Tech, Electronics and Communication</h2>
     					<span class="position">The LNM Institute of Information Technology</span>
     					<p class="mt-4">CGPA : 7.62</p>
     				</div>
     			</div>
-
-    			<div class="col-md-6">
-    				<div class="resume-wrap ftco-animate">
-    					<span class="date">2020-2021</span>
-    					<h2>Higher Secondary School</h2>
-    					<span class="position">Vardhman Convent Senior Secondary School</span>
-    					<p class="mt-4">Percentage : 95.6%</p>
-    				</div>
-				</div>
     		</div>
 
     		<div class="row justify-content-center mt-5">
     			<div class="col-md-6 text-center ftco-animate">
-    				<p><a href="https://drive.google.com/file/d/1HsvfVSQlemC5r2oViLwZBxZ3Aiab_Zwd/view?usp=sharing" class="btn btn-primary py-4 px-5">Download CV</a></p>
+    				<p><a href="mailto:raghavkhandelwal39@gmail.com?subject=Resume%20request" class="btn btn-primary py-4 px-5">Ask for my resume</a></p>
     			</div>
     		</div>
     	</div>
@@ -400,147 +303,51 @@ supporting investment decisions.</li>
           <div class="col-md-7 heading-section text-center ftco-animate">
             <h1 class="big big-2">Projects</h1>
             <h2 class="mb-4">Projects</h2>
-            <p>Here are some of the Data Science and Data Analytics projects I have developed, showcasing my skills in data manipulation, analysis, and machine learning.</p>
+            <p>Things I have built outside work.</p>
           </div>
         </div>
         <div class="row d-flex">
           <div class="col-md-4 d-flex ftco-animate">
           	<div class="blog-entry justify-content-end">
-              <a href="https://spacexrocket.onrender.com/" class="block-20 zoom-effect" style="background-image: url('images/proj_1.jpg');">
+              <a href="https://acmebeautysalon.com" class="block-20 zoom-effect" style="background-image: url('images/project-salon.jpg');" aria-label="Acme Beauty Salon">
               </a>
               <div class="text mt-3 float-right d-block">
-
-                <h3 class="heading"><a href="https://spacexrocket.onrender.com/">Predicting Falcon 9 First Stage Landing Success Using Machine Learning</a></h3>
-                <p>Developed and evaluated multiple ML models, including a Decision Tree model with 90% accuracy, for predicting
-SpaceX Falcon 9 landing success using over 80,000 data points.</p>
+                <h3 class="heading"><a href="https://acmebeautysalon.com">Acme Beauty Salon</a></h3>
+                <p>The website for my mother’s beauty salon in Nagda, with a photo gallery, a rate card and booking over WhatsApp.</p>
               </div>
             </div>
           </div>
           <div class="col-md-4 d-flex ftco-animate">
           	<div class="blog-entry justify-content-end">
-              <a href="https://chimerical-muffin-18dfd4.netlify.app/" class="block-20 zoom-effect" style="background-image: url('images/proj_2.jpg');">
+              <a href="https://github.com/Lucifer0807/laptop-health-monitor" class="block-20 zoom-effect" style="background-image: url('images/project-laptop-health.jpg');" aria-label="Laptop Health Monitor">
               </a>
               <div class="text mt-3 float-right d-block">
-
-                <h3 class="heading"><a href="https://chimerical-muffin-18dfd4.netlify.app/">Food Ordering and Tracking Chatbot with 20% Faster Data Retrieval and SQL Integration</a></h3>
-                <p>Developed a Food Ordering and Tracking Chatbot integrated with SQL and FastAPI, achieving 30% increased interaction efficiency and 25% enhanced user engagement through real-time tracking, optimized data retrieval, and advanced NLP capabilities.</p>
+                <h3 class="heading"><a href="https://github.com/Lucifer0807/laptop-health-monitor">Laptop Health Monitor</a></h3>
+                <p>A small open-source Windows app that explains in plain English why your laptop feels slow, and what to do about it.</p>
               </div>
             </div>
           </div>
           <div class="col-md-4 d-flex ftco-animate">
-          	<div class="blog-entry">
-              <a href="https://collegeenquirychatbot-ynqkcoryiktbyjdfcaynuh.streamlit.app/" class="block-20 zoom-effect" style="background-image: url('images/proj_3.jpg');">
+          	<div class="blog-entry justify-content-end">
+              <a href="https://github.com/Lucifer0807/chicken-disease-classification" class="block-20 zoom-effect" style="background-image: url('images/part6.jpeg');" aria-label="Chicken Disease Classification">
               </a>
               <div class="text mt-3 float-right d-block">
-
-                <h3 class="heading"><a href="https://collegeenquirychatbot-ynqkcoryiktbyjdfcaynuh.streamlit.app/">College Enquiry Chatbot</a></h3>
-                <p>Developed a RAG-based chatbot for answering college-related queries using `FAISS` for data retrieval and `Google Generative AI` with `langchain` for context-aware responses, deployed on Streamlit for an enhanced user experience.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-	<br>
-		<!-- added justify-content-center to center align the last two projects -->
-		<div class="row d-flex justify-content-center">
-      <div class="col-md-4 d-flex ftco-animate">
-				<div class="blog-entry justify-content-end">
-				<a href="https://github.com/Lucifer0807/chicken-disease-classification" class="block-20 zoom-effect" style="background-image: url('images/part6.jpeg');">
-				</a>
-				<div class="text mt-3 float-right d-block">
-
-				  <h3 class="heading"><a href="https://github.com/Lucifer0807/chicken-disease-classification">Chicken Disease Classification</a></h3>
-				  <p>Developed a deep learning model using a VGG pretrained network to classify chicken diseases. Integrated a CI/CD pipeline for deployment readiness on AWS/Azure, with modular coding and logging for scalability.</p>
-				</div>
-			  </div>
-			</div>
-			<div class="col-md-4 d-flex ftco-animate">
-				<div class="blog-entry justify-content-end">
-				<a href="https://drive.google.com/drive/folders/1JO0jk_m2Xbu2e5UeZhOhABA0UtYfDWbN?usp=drive_link" class="block-20 zoom-effect" style="background-image: url('images/proj_4.jpg');">
-				</a>
-				<div class="text mt-3 float-right d-block">
-
-				  <h3 class="heading"><a href="https://drive.google.com/drive/folders/1JO0jk_m2Xbu2e5UeZhOhABA0UtYfDWbN?usp=drive_link">Paris Olympics Dashboard</a></h3>
-				  <p>Crafted an interactive Power BI dashboard leveraging advanced DAX calculations, Power Query, and custom visuals to analyze and visualize Olympic data, focusing on the Paris 2024 Olympics to provide insights into athlete statistics, country performance, and historical trends.</p>
-				</div>
-			  </div>
-			</div>
-			<div class="col-md-4 d-flex ftco-animate">
-				<div class="blog-entry justify-content-end">
-				<a href="https://stockmarketprediction-8sqbiudqebytqfuosdgg6p.streamlit.app/" class="block-20 zoom-effect" style="background-image: url('images/stock.png');">
-				</a>
-				<div class="text mt-3 float-right d-block">
-
-				  <h3 class="heading"><a href="https://stockmarketprediction-8sqbiudqebytqfuosdgg6p.streamlit.app/">Stock Market Prediiction</a></h3>
-				  <p>Developed and visualized key stock performance metrics, including price trends, moving averages, and volatility analysis, using advanced data analysis techniques and Python. Leveraged interactive dashboards and predictive models to provide insights into stock market behavior, enabling data-driven investment decisions and strategy optimization.</p>
-				</div>
-			  </div>
-			</div>
-			
-		 </div>
-         <br>
-         <!-- added justify-content-center to center align the last two projects -->
-         <div class="row d-flex justify-content-center">
-             <div class="col-md-4 d-flex ftco-animate">
-                 <div class="blog-entry justify-content-end">
-                 <a href="https://drive.google.com/drive/folders/1gcNEHyPLqNt5dxx_SJQsyAViXlgkQn_B?usp=drive_link" class="block-20 zoom-effect" style="background-image: url('images/proj_5.jpg');">
-                 </a>
-                 <div class="text mt-3 float-right d-block">
- 
-                   <h3 class="heading"><a href="https://drive.google.com/drive/folders/1gcNEHyPLqNt5dxx_SJQsyAViXlgkQn_B?usp=drive_link">Hotel Performance Analysis</a></h3>
-                   <p>Developed and visualized key performance metrics like RevPAR, ASRN, DSRN, and ADR for a luxury hotel chain using Power BI, providing interactive dashboards and strategic insights to enhance revenue assessment and market position while enabling data-driven decision-making.</p>
-                 </div>
-               </div>
-             </div>
-             
-          </div>
-	  </div>
-    </section>
-
-	<section class="ftco-section ftco-no-pt ftco-no-pb ftco-counter img" id="section-counter">
-      <div class="container">
-		<div class="row d-md-flex align-items-center">
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="5">0</strong>
-                <span>Achievements</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="10">0</strong>
-                <span>Projects</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="100">0</strong>
-                <span>Hours of Study</span>
-              </div>
-            </div>
-          </div>
-          <div class="col-md d-flex justify-content-center counter-wrap ftco-animate">
-            <div class="block-18">
-              <div class="text">
-                <strong class="number" data-number="500">0</strong>
-                <span>Cups of chai</span>
+                <h3 class="heading"><a href="https://github.com/Lucifer0807/chicken-disease-classification">Chicken Disease Classification</a></h3>
+                <p>A deep learning model that spots poultry disease from images, with an automated pipeline for deployment.</p>
               </div>
             </div>
           </div>
         </div>
       </div>
+    </section>
 
+	<section class="ftco-section ftco-no-pt ftco-no-pb ftco-counter img" id="section-counter">
 	  <div class="ftco-section ftco-hireme img margin-top" style="background-image: url(images/bg_1.jpg)">
 			<!-- <div class="container"> -->
 				<div class="row justify-content-center">
 					<div class="col-md-7 ftco-animate text-center">
-						<h2>More projects on<span> Github  </span> </h2>
-						<div class="heading"> <h4> I love to solve business problems &amp; uncover hidden data stories </h4>
-						<br>
+						<h2>More projects on <span>GitHub</span> </h2>
+						<div class="heading">
 						<p><a href="https://github.com/Lucifer0807" class="btn btn-primary py-3 px-5">GitHub</a></p>
 						</div>
 					</div>
@@ -557,7 +364,7 @@ SpaceX Falcon 9 landing success using over 80,000 data points.</p>
           <div class="col-md-7 heading-section text-center ftco-animate">
             <h1 class="big big-2">Contact</h1>
             <h2 class="mb-4">Contact Me</h2>
-            <p>Below are the details to reach out to me!</p>
+            <p>Email is the quickest way to reach me.</p>
           </div>
         </div>
 
@@ -567,8 +374,8 @@ SpaceX Falcon 9 landing success using over 80,000 data points.</p>
           		<div class="icon d-flex align-items-center justify-content-center">
           			<span class="icon-map-signs"></span>
           		</div>
-          		<h3 class="mb-4">Address</h3>
-	            <p>Nagda, India</p>
+          		<h3 class="mb-4">Location</h3>
+	            <p>Bengaluru, India</p>
 	          </div>
           </div>
           <div class="col-md-6 col-lg-3 d-flex ftco-animate">
@@ -577,7 +384,7 @@ SpaceX Falcon 9 landing success using over 80,000 data points.</p>
           			<span class="icon-phone2"></span>
           		</div>
           		<h3 class="mb-4">Contact Number</h3>
-	            <p><a href="tel://0101010101">+91 70890 18938</a></p>
+	            <p><a href="tel:+917089018938">+91 70890 18938</a></p>
 	          </div>
           </div>
           <div class="col-md-6 col-lg-3 d-flex ftco-animate">
@@ -594,8 +401,8 @@ SpaceX Falcon 9 landing success using over 80,000 data points.</p>
           		<div class="icon d-flex align-items-center justify-content-center">
           			<span class="icon-globe"></span>
           		</div>
-          		<h3 class="mb-4">Download Resume</h3>
-	            <p><a href="https://drive.google.com/file/d/1HsvfVSQlemC5r2oViLwZBxZ3Aiab_Zwd/view?usp=sharing">Click here</a></p>
+          		<h3 class="mb-4">Resume</h3>
+	            <p><a href="mailto:raghavkhandelwal39@gmail.com?subject=Resume%20request">Ask me by email</a></p>
 	          </div>
           </div>
 
@@ -611,7 +418,7 @@ SpaceX Falcon 9 landing success using over 80,000 data points.</p>
 					<ul class="ftco-footer-social list-unstyled d-flex justify-content-center align-items-center mb-0">
 					  <li class="ftco-animate normal-txt">Find me on  </li>
 					  <!-- <li class="ftco-animate"><a href="https://www.youtube.com/@RishabhMishraOfficial"><span class="icon-youtube"></span></a></li> -->
-					  <li class="ftco-animate"><a href="https://www.linkedin.com/in/raghav-khandelwal-a42545228/"><span class="icon-linkedin"></span></a></li>
+					  <li class="ftco-animate"><a href="https://www.linkedin.com/in/raghavkhandelwal0807/"><span class="icon-linkedin"></span></a></li>
 					  <li class="ftco-animate"><a href="https://twitter.com/RaghavK456335/"><span class="icon-twitter"></span></a></li>
 					  <!-- <li class="ftco-animate"><a href="https://twitter.com/rishabhnmishra"><span class="icon-facebook"></span></a></li> -->
 				      <li class="ftco-animate"><a href="https://www.instagram.com/raghav3357/"><span class="icon-instagram"></span></a></li>
