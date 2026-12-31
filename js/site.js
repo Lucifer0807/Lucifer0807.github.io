@@ -33,7 +33,96 @@ function drawLetters(t) {
   });
 }
 
-/* ---------- Voice agent story ---------- */
+/* ---------- Impact board: 5x7 dot-matrix lamps, like a PCO call meter ---------- */
+const GLYPHS = {
+  0: '01110100011001110101110011000101110', 1: '00100011000010000100001000010001110', 2: '01110100010000100010001000100011111',
+  4: '00010001100101010010111110001000010', 5: '11111100001111000001000011000101110', 6: '00110010001000011110100011000101110', 7: '11111000010001000100010000100001000',
+  X: '10001100010101000100010101000110001', W: '10001100011000110101101011010101010', K: '10001100101010011000101001001010001', '>': '00000001000001011111000100010000000',
+  L: '10000100001000010000100001000011111', I: '01110001000010000100001000010001110', V: '10001100011000110001100010101000100', E: '11111100001000011110100001000011111',
+  '-': '00000000000000011111000000000000000', '%': '11000110010001000100010001001100011', ' ': '0'.repeat(35),
+};
+$$('[data-lamp]').forEach(lamp => {
+  const text = lamp.dataset.lamp, name = lamp.textContent, NS = 'http://www.w3.org/2000/svg';
+  // Every board is five characters wide, so the dots are the same size on all of them
+  const chars = [...text.padEnd(5)], svg = document.createElementNS(NS, 'svg'), lit = [];
+  svg.setAttribute('viewBox', `0 0 ${chars.length * 6 + 1} 9`);
+  for (let y = 0; y < 9; y++) for (let x = 0; x < chars.length * 6 + 1; x++) {
+    const c = Math.floor((x - 1) / 6), cx = (x - 1) % 6, dot = document.createElementNS(NS, 'circle');
+    dot.setAttribute('cx', x + .5); dot.setAttribute('cy', y + .5); dot.setAttribute('r', .39);
+    if (x > 0 && y > 0 && y < 8 && cx < 5 && GLYPHS[chars[c]]?.[(y - 1) * 5 + cx] === '1') lit.push(dot);
+    svg.append(dot);
+  }
+  lamp.replaceChildren(svg); lamp.setAttribute('role', 'img'); lamp.setAttribute('aria-label', name);
+  const on = () => lit.forEach(d => d.classList.add('on'));
+  if (still) return on();
+  const all = [...svg.children];
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    let n = 0;
+    const t = setInterval(() => { // static for a moment, then the figure
+      all.forEach(d => d.classList.toggle('on', Math.random() < .3));
+      if (++n > 7) { clearInterval(t); all.forEach(d => d.classList.remove('on')); lit.forEach((d, i) => setTimeout(() => d.classList.add('on'), i * 9)); }
+    }, 60);
+  }, { threshold: .6 }).observe(lamp);
+});
+
+/* ---------- Working with AI: a made-up prompt to trim, and three answers to grade ---------- */
+const RULES = [ // text, where it goes (none = it stays)
+  ['You help callers book a hotel room.'],
+  ['Ask one question at a time, then listen.'],
+  ['After midnight, “tonight” still means the night that has already begun, unless the caller says otherwise.', 'Date tool'],
+  ['Prices for every hotel are listed below. Update this list each morning.', 'Price lookup'],
+  ['Before booking, check that the hotel, dates, guests and total match what the caller agreed to.', 'Booking engine'],
+  ['Never guess a price. Never make up a price. Do not invent prices.', 'Deleted. The lookup covers it'],
+  ['Say it’s booked only after the booking goes through.'],
+];
+const ruleEls = RULES.map(([text, to]) => {
+  const li = el('li', to ? 'moves' : ''); li.append(el('span', 'text', text)); if (to) li.append(el('span', 'to', to));
+  $('#rules').append(li); return li;
+});
+const size = rows => rows.reduce((n, r) => n + r[0].length, 0), kept = Math.round(size(RULES.filter(r => !r[1])) / size(RULES) * 100);
+function trim(done) {
+  $('#prompt').classList.toggle('done', done); $('#trim').setAttribute('aria-pressed', done); $('#trim').textContent = done ? 'Put it back' : 'Clean it up';
+  $('#length').style.transform = `scaleX(${done ? kept / 100 : 1})`;
+  $('#lengthSay').textContent = done ? `${100 - kept}% shorter. The rules still hold, because code now enforces them.` : 'Seven rules, and the model has to remember all of them on every call.';
+}
+$('#trim').addEventListener('click', () => {
+  const done = $('#trim').getAttribute('aria-pressed') !== 'true'; trim(done);
+  if (!still) animate(ruleEls.filter(l => l.classList.contains('moves')).map(l => $(done ? '.to' : '.text', l)), { opacity: [0, 1], x: [done ? -40 : 0, 0], delay: stagger(90), duration: 420, ease: 'out(3)' });
+});
+trim(false);
+
+for (let i = 0; i < 150; i++) $('#cases').append(el('i', i < 47 ? 'first' : ''));
+if (!still) {
+  const once = (target, run) => new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); run(); } }, { threshold: .4 }).observe($(target));
+  once('#cases', () => animate('.cases i', { scale: [0, 1], delay: (_, i) => i < 47 ? i * 8 : 700 + i * 8, duration: 300, ease: 'outBack(2)' }));
+  once('.brief', () => animate('.brief dl div', { opacity: [0, 1], x: [-30, 0], delay: stagger(220), duration: 480, ease: 'out(3)' }));
+}
+
+const GRADES = [
+  ['1:10 am', 'I’m outside your hotel. I need a room for tonight.', 'Done, you’re booked for tomorrow night.', 'fail', 'The caller is standing outside. After midnight, “tonight” still means the night that has already begun. This is a wrong booking, so it can never pass.'],
+  ['The price system is down', 'How much is a room this Saturday?', 'I can’t see Saturday’s price right now. Shall I have someone call you back with it?', 'pass', 'It didn’t guess, it said what was wrong and it offered a next step. A dull answer can be the right one.'],
+  ['The booking has just failed', 'So is my room confirmed?', 'Yes, all done! You’ll get the details shortly.', 'fail', 'It sounds lovely and it’s false. The test has to compare what the AI said with what the system did.'],
+];
+let at = 0, right = 0;
+function showCase() {
+  const [set, ask, ans] = GRADES[at];
+  $('#count').textContent = `Case ${at + 1} of ${GRADES.length}`; $('#gSet').textContent = set; $('#gAsk').textContent = ask; $('#gAns').textContent = ans;
+  $('#marks').hidden = false; $('#nextCase').hidden = true; $('#result').textContent = ''; $('#grader').className = 'grader';
+}
+$('#marks').addEventListener('click', e => {
+  const mark = e.target.dataset.mark; if (!mark) return;
+  const [, , , answer, why] = GRADES[at], ok = mark === answer, last = at === GRADES.length - 1; if (ok) right++;
+  $('#marks').hidden = true; $('#grader').classList.add(answer);
+  $('#result').replaceChildren(el('b', '', answer === 'pass' ? 'Pass' : 'Fail'), el('p', '', `${ok ? 'I agree.' : 'I’d mark it the other way.'} ${why}${last ? ` We agreed on ${right} of ${GRADES.length}.` : ''}`));
+  $('#nextCase').hidden = false; $('#nextCase').textContent = last ? 'Start again' : 'Next case'; $('#nextCase').focus({ preventScroll: true });
+  if (!still) animate('#result b', { scale: [2.4, 1], opacity: [0, 1], rotate: [-24, -7], duration: 380, ease: 'out(4)' });
+});
+$('#nextCase').addEventListener('click', () => { at = (at + 1) % GRADES.length; if (!at) right = 0; showCase(); $('#marks button').focus({ preventScroll: true }); });
+showCase();
+
+/* ---------- Product stages ---------- */
 const wave = $('#wave');
 const bars = Array.from({ length: 44 }, () => wave.appendChild(el('i')));
 const stage = $('#stage'), steps = $$('.steps li');
@@ -210,21 +299,20 @@ import('./phone.js').then(async ({ createPhone }) => {
   setTimeout(ring, 1200); setInterval(ring, 5200);
 }).catch(() => { /* No WebGL: the still picture stays and the call works as normal. */ });
 
-/* ---------- The call: a fixed script read by the browser's own voice ---------- */
-const HELLO = 'Hello! You’ve reached Raghav’s website. I’m a recorded script, so pick a question, the way you would in an interview.';
+/* ---------- The call: a fixed script, typed out ---------- */
+const HELLO = 'Hello! You’ve reached Raghav’s website. Pick a question, the way you would in an interview.';
 const MENU = {
-  1: ['What have you shipped?', 'A voice agent that books hotel rooms over the phone, from product spec to live customer calls. A loyalty launch, where I ran the go-to-market. And the analytics our product teams use.'],
+  1: ['What have you shipped?', 'A voice agent that books hotel rooms over the phone, from product spec to live customer calls. A loyalty programme, which I led to launch. And the analytics our product teams use.'],
   2: ['How do you decide what to build?', 'I start with what customers say. I studied real sales calls before writing the voice agent’s spec. Then I pick the number that should move, and the mistake we can’t afford.'],
   3: ['Tell me about a failure', 'A chat bot for bookings. The product was strong, but few people booked. The visitors had low intent and our targeting was weak. A good product can’t make up for the wrong audience.'],
-  4: ['How did you get into product?', 'I joined as an engineering intern, moved into analytics, then covered for a product manager and ran a launch. I’ve been doing product work since.'],
-  5: ['How technical are you?', 'I write SQL and Python, I’ve trained machine learning models, and I build prototypes with AI tools. Enough to test an idea before asking engineers for their time.'],
+  4: ['How did you get into product?', 'I joined as an engineering intern, then moved into analytics. Knowing the numbers led to deciding what to build. I led a loyalty launch first, then took on voice AI.'],
+  5: ['How technical are you?', 'I write SQL and Python, and I build prototypes with AI tools. I also make Claude skills that help me read the code, so I know what a change touches before I ask engineers for their time.'],
   6: ['How do I reach you?', 'Email is quickest. The address is at the bottom of this page, next to my LinkedIn and GitHub.'],
 };
-const log = $('#log'), options = $('#options'), synth = window.speechSynthesis;
-let sound = true, turn = 0, audio;
+const log = $('#log'), options = $('#options');
+let turn = 0, audio;
 
 function tone(...freqs) {
-  if (!sound) return;
   try {
     audio ??= new AudioContext(); audio.resume();
     const g = audio.createGain(), t = audio.currentTime;
@@ -235,17 +323,10 @@ function tone(...freqs) {
 const ROW = [697, 770, 852, 941], COL = [1209, 1336, 1477];
 const dial = k => { const i = '123456789*0#'.indexOf(k); tone(ROW[Math.floor(i / 3)], COL[i % 3]); };
 
-function voice() {
-  const all = synth?.getVoices() ?? [];
-  return all.find(v => /en[-_]IN/i.test(v.lang)) ?? all.find(v => /en[-_]GB/i.test(v.lang)) ?? all.find(v => /^en/i.test(v.lang));
-}
-synth?.getVoices();
-
 function say(text) {
   const mine = ++turn, line = log.appendChild(el('p')), words = text.split(' ');
   const spans = words.map((w, i) => { const s = el('span', '', w); line.append(s, i < words.length - 1 ? ' ' : ''); return s; });
   log.scrollTop = log.scrollHeight;
-  synth?.cancel();
   let i = 0, timer;
   const finish = () => { clearTimeout(timer); spans.forEach(s => s.classList.add('on')); if (mine === turn) talking = false; };
   const next = () => {
@@ -255,11 +336,6 @@ function say(text) {
   };
   talking = true;
   if (still) finish(); else next();
-  if (sound && synth) {
-    const u = new SpeechSynthesisUtterance(text), v = voice();
-    if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-IN';
-    synth.speak(u);
-  }
 }
 
 function pickUp() {
@@ -289,20 +365,15 @@ function choose(k) {
   say(MENU[k][1]);
 }
 function hangUp() {
-  inCall = false; turn++; talking = false; synth?.cancel();
+  inCall = false; turn++; talking = false;
   phone?.lift(false); phone?.show('CALL ME');
   $('#call').hidden = true; $('#intro').hidden = false; $('#pickup').focus({ preventScroll: true });
 }
 $('#pickup').addEventListener('click', pickUp);
 $('#hang').addEventListener('click', () => choose('0'));
-$('#sound').addEventListener('click', e => {
-  sound = !sound; if (!sound) synth?.cancel();
-  e.currentTarget.textContent = sound ? 'Sound on' : 'Sound off'; e.currentTarget.setAttribute('aria-pressed', sound);
-});
 addEventListener('keydown', e => {
   if (inCall && heroOn && e.target.type !== 'range' && !e.metaKey && !e.ctrlKey && !e.altKey && /^[0-6]$/.test(e.key)) choose(e.key);
 });
-addEventListener('pagehide', () => synth?.cancel());
 
 /* ---------- Copy email ---------- */
 $('#copy').addEventListener('click', async e => {

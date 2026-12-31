@@ -23,6 +23,8 @@
 <header class="bar">
   <a class="mark" href="#top" aria-label="Raghav Khandelwal, back to top">Raghav</a>
   <nav aria-label="Main">
+    <a href="#impact">Impact</a>
+    <a href="#ai">AI</a>
     <a href="#product">Product</a>
     <a href="#analytics">Analytics</a>
     <a href="#experience">Experience</a>
@@ -50,18 +52,105 @@
         <span lang="hi">फ़ोन उठाइए</span>
         <span>Pick up and interview me</span>
       </button>
-      <p class="hint">Ask what you’d ask a candidate. It talks, so mind your volume.</p>
+      <p class="hint">Ask what you’d ask a candidate.</p>
     </div>
 
     <div class="call" id="call" hidden>
       <div class="call-top">
         <strong>The interview</strong>
-        <button type="button" id="sound" aria-pressed="true">Sound on</button>
         <button type="button" id="hang" class="hang">0 Hang up</button>
       </div>
       <div class="log" id="log" role="log" aria-live="polite" tabindex="0" aria-label="Call transcript"></div>
       <div class="options" id="options"></div>
     </div>
+  </div>
+</section>
+
+<section class="impact" id="impact">
+  <div class="wrap">
+    <h2>What changed because of my work</h2>
+    <ol class="lamps">
+      <li><div class="lamp" data-lamp="10 WK">10 weeks</div><h3>From spec to live calls</h3><p>I wrote the spec for an AI voice agent that books hotel rooms, then led it through building, testing and launch.</p></li>
+      <li><div class="lamp" data-lamp="1&gt;6">1 to 6</div><h3>Phone lines the AI answers</h3><p>It started on one line, taking only the calls our sales team couldn’t get to. Five weeks later it was on six.</p></li>
+      <li><div class="lamp" data-lamp="2X">2x</div><h3>Calls the AI books on its own</h3><p>The share roughly doubled after the first week. I reviewed live calls every day, found why callers left and got the fixes out.</p></li>
+      <li><div class="lamp" data-lamp="LIVE">Live</div><h3>Loyalty programme</h3><p>I led the company’s largest product pod for two months and took its loyalty programme to market.</p></li>
+      <li><div class="lamp" data-lamp="4X">4x</div><h3>Guests checking in online</h3><p>I designed the tracking for web check-in, used it to see what guests were doing, and suggested what to change.</p></li>
+      <li><div class="lamp" data-lamp="-75%">75% fewer</div><h3>Chats the bot gave up on</h3><p>I studied 440 WhatsApp chats and listed what was going wrong. After the fixes, far fewer went straight to a person.</p></li>
+    </ol>
+    <p class="small">Figures are approximate. Engineers, sales and marketing did this work with me, and I’m happy to go through who did what.</p>
+  </div>
+</section>
+
+<section class="ai" id="ai">
+  <div class="wrap">
+    <div class="ai-head">
+      <h2>How I work with AI</h2>
+      <p>I build AI products, and I use AI to build them. These are the habits I’d bring to your team.</p>
+    </div>
+
+    <div class="habit">
+      <div class="why">
+        <h3>I write prompts, then cut them</h3>
+        <p>A long prompt is where an AI starts forgetting things. So I decide what the model has to know, what a tool should look up, and what belongs in code. That is context engineering, and a lot of it is deleting.</p>
+        <p class="proof">Working with Claude, I cut the voice agent’s prompt by 60% and moved its booking rules into a separate engine.</p>
+      </div>
+      <div class="paper" id="prompt">
+        <div class="paper-top"><strong>Voice agent prompt</strong><button type="button" id="trim" aria-pressed="false">Clean it up</button></div>
+        <ul id="rules"></ul>
+        <div class="length"><div class="tank" aria-hidden="true"><i id="length"></i></div><p id="lengthSay" aria-live="polite"></p></div>
+      </div>
+    </div>
+
+    <div class="habit flip">
+      <div class="why">
+        <h3>I read the code before I ask for more of it</h3>
+        <p>I make Claude skills that take me through a codebase as a product manager: what exists today, what a change would touch and what could break.</p>
+        <p class="proof">By the time an idea reaches engineering, the easy questions are answered and the hard ones are written down.</p>
+      </div>
+      <div class="desk-top" id="skill">
+        <div class="file">
+          <p class="tab">SKILL.md</p>
+          <pre><b>name:</b> trace-a-feature
+<b>description:</b> Use before writing a spec that changes something we already have.</pre>
+          <ol>
+            <li>Find where the feature lives.</li>
+            <li>Follow one real request from the screen to the database.</li>
+            <li>List what else uses that code.</li>
+            <li>Say what you couldn’t confirm.</li>
+            <li>No fixes. Questions only.</li>
+          </ol>
+        </div>
+        <div class="brief">
+          <p class="tab">Brief for engineering</p>
+          <dl>
+            <div><dt>Idea</dt><dd>Let guests change dates after paying</dd></div>
+            <div><dt>Today</dt><dd>Dates lock as soon as payment goes through</dd></div>
+            <div><dt>It touches</dt><dd>Price, refunds, the hotel’s room count</dd></div>
+            <div><dt>Could break</dt><dd>Two guests holding the last room</dd></div>
+            <div><dt>For you to decide</dt><dd>Hold the new room before or after the refund?</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+
+    <div class="habit">
+      <div class="why">
+        <h3>I write the evals before the launch</h3>
+        <p>An AI product needs a definition of “good” before customers meet it. I turn that into test cases, mark the ones that must never fail, and hold back a version that isn’t ready.</p>
+        <div class="cases" id="cases" role="img" aria-label="150 squares, 47 of them marked as ready before launch"></div>
+        <p class="proof"><b class="k47">47 cases</b> were ready before the voice agent’s first live call. A month later there were <b class="k150">150</b>, about 40 of them from real calls.</p>
+      </div>
+      <div class="grader" id="grader">
+        <div class="paper-top"><strong>You’re the grader</strong><span id="count"></span></div>
+        <p class="scene-set" id="gSet"></p>
+        <p class="caller" id="gAsk"></p>
+        <p class="agent" id="gAns"></p>
+        <div class="marks" id="marks"><button type="button" data-mark="pass">Pass</button><button type="button" data-mark="fail">Fail</button></div>
+        <div class="result" id="result" aria-live="polite"></div>
+        <button type="button" id="nextCase" hidden>Next case</button>
+      </div>
+    </div>
+    <p class="small">The prompt, brief and calls shown here are made-up examples.</p>
   </div>
 </section>
 
@@ -135,19 +224,19 @@
       <li data-step="3">
         <h3>Set the bar</h3>
         <p>AI products are never right every time, so someone has to decide which mistake costs more. Raise the bar and wrong bookings fall, but more good calls wait for a person. Move it and choose.</p>
-        <p class="used"><b>Where I’ve done it</b> Built test sets for the voice agent, to catch wrong bookings and wrong information.</p>
+        <p class="used"><b>Where I’ve done it</b> Had test cases ready before the voice agent took its first live call, to catch wrong bookings and wrong information.</p>
       </li>
       <li data-step="4">
         <h3>Launch</h3>
         <p>Start small, watch what happens, fix it, then widen. Getting people to use the thing is part of the job too.</p>
-        <p class="used"><b>Where I’ve done it</b> Took the voice agent from spec to live customer calls, and ran the go-to-market for a loyalty launch.</p>
+        <p class="used"><b>Where I’ve done it</b> Took the voice agent from spec to live customer calls, and led a loyalty programme to launch.</p>
       </li>
     </ol>
   </div>
 
   <div class="wrap kit">
     <div><h3>Product</h3><p>Product specs, prioritisation, go-to-market, funnel analysis, working with stakeholders</p></div>
-    <div><h3>AI and ML</h3><p>LLM evals, prompt design, RAG, tool design, voice agents, classification, deep learning</p></div>
+    <div><h3>AI</h3><p>Prompt design, context engineering, Claude skills, LLM evals, tool design, RAG, voice agents</p></div>
     <div><h3>Data and tools</h3><p>SQL, Python, Mixpanel, Metabase, Segment, Clarity, n8n, Claude</p></div>
     <p class="small">The quotes, ideas and numbers in these examples are made up.</p>
   </div>
@@ -203,9 +292,9 @@
           <p class="when">Jul 2025 to now</p>
           <h3>Product, Treebo</h3>
           <ul>
-            <li>Work on the voice agent for hotel bookings</li>
-            <li>Ran the go-to-market for a loyalty launch while covering for the product manager</li>
-            <li>Worked on a WhatsApp booking bot</li>
+            <li>Took an AI voice agent for hotel bookings from spec to live calls</li>
+            <li>Led the company’s largest product pod for two months and launched its loyalty programme</li>
+            <li>Improved a WhatsApp booking bot by studying 440 customer chats</li>
             <li>Set up product analytics from scratch</li>
           </ul>
         </section>
@@ -213,11 +302,6 @@
           <p class="when">Jan to Jun 2025</p>
           <h3>Site Reliability Engineering Intern, Superhero Tech (Treebo group)</h3>
           <ul><li>Handled technical support and helped build an AI bot that answers internal questions</li></ul>
-        </section>
-        <section>
-          <p class="when">May to Jul 2024</p>
-          <h3>Data Science Intern, Celebal Technologies</h3>
-          <ul><li>Built machine learning models for property prices and shopping behaviour</li></ul>
         </section>
         <section>
           <p class="when">2021 to 2025</p>
@@ -266,7 +350,7 @@
         <span>To pay</span><b>₹0.00</b>
       </div>
     </div>
-    <p class="small">Built with three.js, Anime.js and the Anek typeface, all open source. The phone is drawn in code and speaks with your browser’s own voice.</p>
+    <p class="small">Built with three.js, Anime.js and the Anek typeface, all open source. The phone is drawn in code.</p>
   </div>
 </section>
 
